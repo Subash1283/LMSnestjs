@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UsersModule } from './module/user/user.module';
+
 
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './module/user/entity/user.entity';
 import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './module/user/user.module';
+import { AssignmentModule } from './assignment/assignment.module';
 
 @Module({
   imports: [
@@ -33,7 +35,8 @@ import { AuthModule } from './auth/auth.module';
     }),
     // USER MODULE
     UsersModule,
-    AuthModule
+    AuthModule,
+    AssignmentModule
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -23,9 +23,10 @@ export class AuthService {
             password: hashedPassword,
         });
 
+        const { password, ...userWithoutPassword } = user;
         return {
             message: 'User registered successfully',
-            user,
+            user: userWithoutPassword,
         };
     }
 
@@ -43,6 +44,15 @@ export class AuthService {
             role: exists.role,
         });
 
-        return {"token":token};
-    }
+       return {
+        message: 'Login successful',
+        token,
+        user: {
+            id: exists.id,
+            name: exists.name,
+            email: exists.email,
+            role: exists.role,
+        }
+    };
+}
 }
