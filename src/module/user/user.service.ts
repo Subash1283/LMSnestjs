@@ -26,7 +26,5 @@ export class UsersService {
   // Login without validating credentials
   async login(dto: LoginUserDto) {
     const user = await this.userRepo.findOne({ where: { email: dto.email } });
-
-  
   }
 }
