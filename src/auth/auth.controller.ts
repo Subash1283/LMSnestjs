@@ -1,20 +1,39 @@
-import { Body, Controller, Post } from "@nestjs/common";
-import { AuthService } from "./auth.service";
-import { RegisterUserDto } from "src/module/user/dto/user.dto";
-import { LoginUserDto } from "src/module/user/dto/login.dto";
+import { Body, Controller, Post } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { RegisterUserDto } from 'src/module/user/dto/user.dto';
+import { LoginUserDto } from 'src/module/user/dto/login.dto';
+import { Public } from 'src/module/common/decorator/public.decorator';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiBody,
+  ApiResponse,
+} from '@nestjs/swagger';
 
+@ApiTags('Auth')
 @Controller('auth')
-export class authController{
-    constructor(
-        private readonly authService:AuthService
-    ){}    
-    
-    @Post('register')
-    register(@Body()RegisterUserDto:RegisterUserDto){
-        return this.authService.register(RegisterUserDto);
-    }
-    @Post('login')
-     login(@Body()LoginUserDto:LoginUserDto){
-        return this.authService.login(LoginUserDto);
-    }
+export class AuthController {
+  constructor(private readonly authService: AuthService) {}
+
+  // 🔓 Register
+  @Public()
+  @Post('register')
+  @ApiOperation({ summary: 'Register new user' })
+  @ApiBody({ type: RegisterUserDto })
+  @ApiResponse({ status: 201, description: 'User registered successfully' })
+  @ApiResponse({ status: 400, description: 'Validation error' })
+  register(@Body() registerUserDto: RegisterUserDto) {
+    return this.authService.register(registerUserDto);
+  }
+
+  // 🔓 Login
+  @Public()
+  @Post('login')
+  @ApiOperation({ summary: 'User login' })
+  @ApiBody({ type: LoginUserDto })
+  @ApiResponse({ status: 200, description: 'Login successful' })
+  @ApiResponse({ status: 401, description: 'Invalid credentials' })
+  login(@Body() loginUserDto: LoginUserDto) {
+    return this.authService.login(loginUserDto);
+  }
 }

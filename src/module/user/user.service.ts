@@ -27,4 +27,7 @@ export class UsersService {
   async login(dto: LoginUserDto) {
     const user = await this.userRepo.findOne({ where: { email: dto.email } });
   }
+  async findAll() {
+    return this.userRepo.find();
+  }
 }
