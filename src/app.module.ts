@@ -7,6 +7,7 @@ import { User } from './module/user/entity/user.entity';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './module/user/user.module';
 import { AssignmentModule } from './assignment/assignment.module';
+import { CourseModule } from './module/course/course.module';
 
 @Module({
   imports: [
@@ -34,7 +35,9 @@ import { AssignmentModule } from './assignment/assignment.module';
     // USER MODULE
     UsersModule,
     AuthModule,
-    AssignmentModule
+    AssignmentModule,
+    CourseModule,
+    
   ],
   controllers: [AppController],
   providers: [AppService],

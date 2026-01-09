@@ -1,4 +1,6 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, ManyToOne, OneToMany } from 'typeorm';
+import { User } from 'src/module/user/entity/user.entity';
+import { Submission } from 'src/module/academics/student/student.entity';
 
 @Entity()
 export class Assignment {
@@ -25,4 +27,10 @@ export class Assignment {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  @ManyToOne(() => User, (user) => user.assignments, { eager: true })
+  teacher: User;
+
+  @OneToMany(() => Submission, (submission) => submission.assignment)
+  submissions: Submission[];
 }

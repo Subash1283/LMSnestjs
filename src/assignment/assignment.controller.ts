@@ -25,7 +25,7 @@ import {
 } from '@nestjs/swagger';
 
 @ApiTags('Assignments')
-@ApiBearerAuth() // 🔐 JWT required
+@ApiBearerAuth('student') // 🔐 JWT required
 @UseGuards(JwtAuthGuard, RoleGuard)
 @Controller('assignments')
 export class AssignmentController {
@@ -67,7 +67,7 @@ export class AssignmentController {
   }
 
   // ✏️ Update Assignment
-  @Patch('update/:id')
+  @Patch(':id')
   @Roles(Role.TEACHER)
   @ApiOperation({ summary: 'Update assignment (Teacher only)' })
   @ApiParam({ name: 'id', type: Number, example: 1 })
@@ -81,7 +81,7 @@ export class AssignmentController {
   }
 
   // ❌ Delete Assignment
-  @Delete('delete/:id')
+  @Delete(':id')
   @Roles(Role.ADMIN, Role.TEACHER)
   @ApiOperation({ summary: 'Delete assignment (Admin & Teacher)' })
   @ApiParam({ name: 'id', type: Number, example: 1 })
